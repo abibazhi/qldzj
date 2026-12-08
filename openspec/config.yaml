@@ -1,0 +1,40 @@
+schema: spec-driven
+
+context: |
+  Language: 中文
+  All artifacts must be written in 中文.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  项目：乾隆大藏经数字化索引（纯静态站点，Cloudflare Pages 部署，无框架、无 CI）。
+  真源：data/sutra_table.js 是唯一手维护数据源。
+  生成物（禁止手改）：index.html（由 back/tools/gen_index.mjs 生成）、
+  public/sutra{N}.idx.html（gen_sutra_idx.mjs）、data/cache/*.json（gen_cache.mjs）、
+  sitemap.xml（gen_sitemap.mjs）。
+  阅读页图片映射：js/mapping.json，结构 {卷: {pages, catalog, page0}}，
+  唯一消费入口 js/imageLoader.js。
+  一致性优先级：册目录 > 正文（封面/首页）> 总目录 > 校勘表；不一致必须说明。
+  不设计任何内部 id，定位一律用“册-页”。
+  第 0 部经是前导（有经号 0），第 169 册是勘误表（无经号）。
+  既有自检脚本：back/tools/verify_special_cases.mjs（数据完整性）。
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -1,0 +1,7 @@
+# Workers 静态资源上传排除项（语法同 .gitignore）
+# 站点只需页面、js、data/cache、public、erratum 等资源；
+# .git 在 CI 克隆后可能包含超过 25 MiB 的 pack，会导致部署失败。
+**/.git
+**/node_modules
+**/.DS_Store
+.assetsignore

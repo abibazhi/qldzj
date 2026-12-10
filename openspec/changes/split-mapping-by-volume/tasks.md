@@ -10,7 +10,7 @@
 ## 2. 运行时按册加载
 
 - [x] 2.1 重构 `js/imageLoader.js`：新增按册缓存与并发去重，`loadMapping(vol)` 只请求 `data/mapping/{卷号}.json`；验证连续请求同一册只产生一次 fetch
-- [x] 2.2 新增 `loadCatalog()` 并让 `getCandidates` / `resolveImage` / `initImageFallback` / `vols.idx.html` 使用 `data/mapping/catalog.json`；验证勘误表与卷目录只请求 catalog，不请求任何册的 `pages`
+- [x] 2.2 新增 `loadCatalog()` 并让 `resolveImage` / `initImageFallback` / `vols.idx.html` 使用 `data/mapping/catalog.json`；`getCandidates` 对 C 图只确保 catalog，对正文页兜底时只加载该页所在册。验证勘误表/卷目录打开时只请求 catalog，勘误表正文页降级时才请求 `169.json`
 - [x] 2.3 保留 `mappingData`、`getImgBBId`、`buildSources` 的现有调用契约；验证阅读页第 0 页、普通页、C 图三种取图路径均能取到映射
 
 ## 3. 首页与缓存

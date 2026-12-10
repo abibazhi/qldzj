@@ -370,7 +370,14 @@ const candidatesCache = {};
 
 export async function getCandidates(r2Url) {
   if (candidatesCache[r2Url]) return candidatesCache[r2Url];
-  await loadCatalog(); // 目录页只需 catalog（幂等）
+  const p = parseR2Url(r2Url);
+  if (p && !/^C\d+$/.test(p.name)) {
+    // 正文页兜底：只加载该页所在册，保留 ImgBB 候选
+    await loadMapping(p.vol3);
+  } else {
+    // 目录 C 图：只需 catalog
+    await loadCatalog();
+  }
   const cands = buildCandidates(r2Url);
   candidatesCache[r2Url] = cands;
   return cands;

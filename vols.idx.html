@@ -58,11 +58,11 @@ a:hover {
 <div id="volToast"></div>
 
 <script type="module">
-// 目录 C 图链接：从统一 mapping.json 生成。
+// 目录 C 图链接：从 data/mapping/catalog.json 生成。
 // 不做全量预解析（旧版会后台下载全部 C 图）；点击时按需解析，
 // 结果存 localStorage 缓存 7 天，对抗内置浏览器图片缓存易失的问题。
 // 支持 ?vol=N 深链：自动定位该册并打开其 C1。
-import { resolveImage } from './js/imageLoader.js';
+import { resolveImage, loadCatalog } from './js/imageLoader.js';
 
 const R2_BASE = 'https://img.daxumi.top';
 const LS_KEY = 'volsResolvedV1';           // { r2地址: [可用地址, 时间戳ms] }
@@ -114,12 +114,11 @@ function saveCache(cache) {
 
 async function render() {
   // 默认缓存策略：1小时内秒回；过期走 ETag 校验（304），不再 force-cache 常驻陈旧数据
-  const res = await fetch(new URL('./js/mapping.json', import.meta.url));
-  if (!res.ok) {
-    document.getElementById('volsTable').textContent = '⚠️ mapping.json 加载失败';
+  const mapping = await loadCatalog();
+  if (!mapping) {
+    document.getElementById('volsTable').textContent = '⚠️ catalog.json 加载失败';
     return;
   }
-  const mapping = await res.json();
 
   const vols = Object.keys(mapping).filter(v => v !== '169').sort();
   const cols = 4;

@@ -3,14 +3,17 @@ import { ALWAYS_RELOAD_MAPPING, IMG_TIMEOUT, FIRST_TIMEOUT, COLOR_IMG_TIMEOUT, C
 import { log, getCurrentEnv } from './utils.js';
 
 // ==============================
-// 状态：全部 mapping 数据只载一次
+// 状态：按册缓存，目录页单独缓存
 // ==============================
 let currentVol = null;
 export let mappingData = null;   // 当前卷 pages 数组（兼容 buildSources 取数）
-let mappingAll = null;           // 全量 { vol3: { pages:[], catalog:[] } }
+const mappingByVol = new Map();  // vol3 -> { vol, pages, catalog, page0? }
+const mappingPromises = new Map(); // vol3 -> Promise，同一册并发去重
+let catalogData = null;          // { vol3: { catalog, page0? } }
+let catalogPromise = null;
 let lastWorkingSource = null;
-let mappingLoadPromise = null;   // 共享加载 Promise：全站只发起一次 fetch
 const mappingLoadListeners = new Set(); // 加载状态监听器（true=加载中, false=完成/失败）
+const activeLoads = new Set();   // 正在加载的键：册号或 catalog
 const MAPPING_HINT_DELAY = 300;  // 提示延迟阈值：fetch 快于此值（缓存命中）则不提示
 let mappingHintTimer = null;     // 延迟提示定时器
 
@@ -20,7 +23,7 @@ let mappingHintTimer = null;     // 延迟提示定时器
 export function onMappingLoading(cb) {
   mappingLoadListeners.add(cb);
   // 立即回放当前状态：加载中=true，已完成或尚未开始=false
-  const currentlyLoading = mappingLoadPromise !== null && mappingAll === null;
+  const currentlyLoading = activeLoads.size > 0;
   cb(currentlyLoading);
   return () => mappingLoadListeners.delete(cb);
 }
@@ -44,59 +47,110 @@ function notifyMappingLoading(loading) {
   }
 }
 
-// ==============================
-// 加载全量映射（幂等：整个站点只 fetch 一次）
-// 用 import.meta.url 定位 mapping.json，主阅读页与 /erratum/ 子目录均可访问
-// ==============================
-export async function loadMappingAll() {
-  if (mappingAll) return mappingAll;
-  if (mappingLoadPromise) return mappingLoadPromise;
-  notifyMappingLoading(true);
-  mappingLoadPromise = (async () => {
-    try {
-      const baseUrl = new URL('./mapping.json', import.meta.url);
-      let url = baseUrl.href;
-      if (ALWAYS_RELOAD_MAPPING) url += (url.includes('?') ? '&' : '?') + 't=' + Date.now();
-      log("📥 加载: " + url);
+function beginMappingLoad(key) {
+  activeLoads.add(key);
+  if (activeLoads.size === 1) notifyMappingLoading(true);
+}
 
+function endMappingLoad(key) {
+  activeLoads.delete(key);
+  if (activeLoads.size === 0) notifyMappingLoading(false);
+}
+
+// ==============================
+// 映射文件 URL（统一从 imageLoader.js 定位）
+// ==============================
+function mappingUrl(fileName) {
+  const url = new URL(`../data/mapping/${fileName}`, import.meta.url).href;
+  return ALWAYS_RELOAD_MAPPING
+    ? url + (url.includes('?') ? '&' : '?') + 't=' + Date.now()
+    : url;
+}
+
+// ==============================
+// 加载单册映射（按册缓存；同一册并发只发一次请求）
+// ==============================
+async function loadVolume(vol3) {
+  if (mappingByVol.has(vol3)) return mappingByVol.get(vol3);
+  if (mappingPromises.has(vol3)) return mappingPromises.get(vol3);
+
+  const promise = (async () => {
+    beginMappingLoad(vol3);
+    try {
+      const url = mappingUrl(`${vol3}.json`);
+      log("📥 加载: " + url);
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      mappingAll = await res.json();
-      log(`✅ mapping 加载完成，共 ${Object.keys(mappingAll).length} 卷`);
+      const entry = await res.json();
+      if (!entry || !Array.isArray(entry.pages)) throw new Error('缺少 pages 数组');
+      mappingByVol.set(vol3, entry);
+      log(`✅ ${vol3} 映射加载完成，共 ${entry.pages.length} 条`);
+      return entry;
     } catch (e) {
-      log("❌ mapping 加载失败: " + e.message);
-      mappingAll = null;
-      mappingLoadPromise = null; // 允许下次重试
+      log(`❌ ${vol3} 映射加载失败: ${e.message}`);
+      return null;
+    } finally {
+      mappingPromises.delete(vol3);
+      endMappingLoad(vol3);
     }
-    notifyMappingLoading(false);
-    return mappingAll;
   })();
-  return mappingLoadPromise;
+
+  mappingPromises.set(vol3, promise);
+  return promise;
+}
+
+// ==============================
+// 加载目录页汇总映射（catalog.json，只含 catalog + page0）
+// ==============================
+export async function loadCatalog() {
+  if (catalogData) return catalogData;
+  if (catalogPromise) return catalogPromise;
+
+  catalogPromise = (async () => {
+    beginMappingLoad('catalog');
+    try {
+      const url = mappingUrl('catalog.json');
+      log("📥 加载: " + url);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      catalogData = await res.json();
+      log(`✅ catalog 加载完成，共 ${Object.keys(catalogData).length} 卷`);
+    } catch (e) {
+      log("❌ catalog 加载失败: " + e.message);
+      catalogData = null;
+      catalogPromise = null; // 允许下次重试
+    } finally {
+      endMappingLoad('catalog');
+    }
+    return catalogData;
+  })();
+
+  return catalogPromise;
 }
 
 // ==============================
 // 加载指定卷的映射（兼容旧 API：mappingData 指向 pages 数组）
 // ==============================
 export async function loadMapping(vol) {
-  const volStr = String(vol);
-  const targetVol = volStr.padStart(3, '0');
+  const targetVol = String(vol).padStart(3, '0');
 
-  if (currentVol === targetVol && mappingData) {
+  const cached = mappingByVol.get(targetVol);
+  if (cached) {
+    currentVol = targetVol;
+    mappingData = cached.pages;
     log(`✅ ${targetVol} 已缓存`);
     return true;
   }
 
   log(`🔄 加载新册 ${targetVol}`);
-  currentVol = targetVol;
-  mappingData = null;
-
-  const all = await loadMappingAll();
-  const entry = all && all[targetVol];
+  const entry = await loadVolume(targetVol);
   if (!entry || !Array.isArray(entry.pages)) {
     log(`❌ 卷 ${targetVol} 无映射数据`);
     currentVol = null;
+    mappingData = null;
     return false;
   }
+  currentVol = targetVol;
   mappingData = entry.pages;
   log(`✅ ${targetVol} 就绪，共 ${mappingData.length} 条`);
   return true;
@@ -116,9 +170,12 @@ export function parseR2Url(r2Url) {
 // 由卷号 + 名称查 ImgBB ID
 // 页码 → entry.pages[page-1]；C{n} → entry.catalog[n-1]
 // ==============================
+function entryFor(vol3) {
+  return mappingByVol.get(vol3) || (catalogData && catalogData[vol3]) || null;
+}
+
 export function getImgBBId(vol3, name) {
-  if (!mappingAll) return null;
-  const entry = mappingAll[vol3];
+  const entry = entryFor(vol3);
   if (!entry) return null;
   const cm = /^C(\d+)$/.exec(name);
   if (cm) {
@@ -313,7 +370,7 @@ const candidatesCache = {};
 
 export async function getCandidates(r2Url) {
   if (candidatesCache[r2Url]) return candidatesCache[r2Url];
-  await loadMappingAll(); // 保证 mapping 就绪（幂等）
+  await loadCatalog(); // 目录页只需 catalog（幂等）
   const cands = buildCandidates(r2Url);
   candidatesCache[r2Url] = cands;
   return cands;
@@ -368,7 +425,7 @@ export function getFallbackFn() {
 // 幂等，可重复调用
 export function initImageFallback() {
   window.__erratumFallback = fallback;
-  loadMappingAll().catch(() => {});
+  loadCatalog().catch(() => {});
 }
 
 // 默认供 old erratum 内联 onerror 使用的别名

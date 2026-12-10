@@ -33,3 +33,8 @@
 /erratum/data/*.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, must-revalidate
+
+# 按册拆分的图片映射：内容稳定，长缓存 + 后台刷新
+/data/mapping/*.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

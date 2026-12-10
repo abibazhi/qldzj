@@ -35,21 +35,30 @@
 - 主阅读页：`loadMapping` / `buildSources` / `getBestImageUrl`
 - 勘误表页面与 `vols.idx.html`：`getCandidates` / `resolveImage` / `initImageFallback`（`window.__erratumFallback`）
 
-`js/mapping.json` 的定位统一用 `new URL('./mapping.json', import.meta.url)`（基于 `imageLoader.js`），根目录页面与 `/erratum/` 子目录页面均可访问。
+阅读页按册加载 `data/mapping/{卷号}.json`；勘误表与卷目录加载 `data/mapping/catalog.json`。这些文件由 `js/mapping.json` 生成，禁止手改。`js/mapping.json` 继续作为真源保留，并兼容旧缓存页面。
 
-## 生成方式
+## 生成方式（按册拆分）
 
-由 `back/tools/gen_unified_mapping.mjs` 生成：
-- 输入：`back/tools/legacy_src/mapping.json`（旧每卷数组结构，一次性迁移完成后已删除）+ `back/tools/legacy_src/catalog_imgbb.js`
-- 输出：上述新结构 `js/mapping.json`
-- 校验：169 卷、每卷 `pages.length` 与 `VOLUME_PAGE_COUNTS` 一致、`catalog` 条目总数与原文件一致
+真源仍是 `js/mapping.json`。按册文件由 `back/tools/gen_mapping_split.mjs` 生成：
 
-> 2026-08-23 起一次性迁移的遗留输入已整体归档（`~/archive/qldzj-back-20260823.tar.gz`），
-> `back/` 目录仅保留 `tools/*.mjs` 生成脚本；`gen_unified_mapping.mjs` 属已完成的历史迁移，不再重跑。
-
+```bash
+node back/tools/gen_mapping_split.mjs          # 写入 data/mapping/
+node back/tools/gen_mapping_split.mjs --dry    # 只检查，不一致时非零退出
 ```
-node back/tools/gen_unified_mapping.mjs
-```
+
+输出：
+
+- `data/mapping/001.json` … `169.json`：每册自包含 `vol`、`pages`、`catalog`、`page0`（仅 001）
+- `data/mapping/catalog.json`：全部册的 `catalog` 与 `page0` 汇总
+
+修改映射的流程：
+
+1. 编辑 `js/mapping.json`
+2. 运行 `node back/tools/gen_mapping_split.mjs`
+3. 运行 `node back/tools/gen_mapping_split.mjs --dry`，确认一致
+4. 提交真源与 `data/mapping/` 生成物
+
+> 历史迁移：`gen_unified_mapping.mjs` 用于 2026-08 的一次性结构迁移，已完成，不再重跑。
 
 ## 数据问题记录
 

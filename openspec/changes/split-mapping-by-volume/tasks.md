@@ -16,7 +16,7 @@
 ## 3. 首页与缓存
 
 - [x] 3.1 删除 `back/tools/gen_index.mjs` 与 `idx.html` 中的 `preloadMapping` 脚本并重新生成 `index.html`；验证两个首页都不再出现 `fetch('./js/mapping.json')`
-- [x] 3.2 在 `_headers` 增加 `/data/mapping/*.json` 的 JSON 类型与 `max-age=86400, stale-while-revalidate=604800`；验证规则位于其他 `/data/*.json` 规则之后且路径匹配
+- [x] 3.2 在 `_headers` 增加 `/data/mapping/*.json` 的 JSON 类型与 `max-age=86400, stale-while-revalidate=604800`；收窄通用 `data` 规则，验证线上响应只有一条 `Cache-Control` 与一条 `Content-Type`
 
 ## 4. 集成验证
 
@@ -27,8 +27,8 @@
 
 ## 5. 发布验证
 
-- [ ] 5.1 提交并推送 `main`；验证 GitHub Pages 与自定义域名两个地址均返回新生成的 `data/mapping/038.json`
-- [ ] 5.2 线上复验阅读页只请求当前册、首页不预取映射；验证 Cloudflare 构建日志无 `Asset too large`
+- [x] 5.1 提交并推送 `main`；验证 GitHub Pages 与自定义域名两个地址均返回新生成的 `data/mapping/038.json`
+- [x] 5.2 线上复验阅读页只请求当前册、首页不预取映射、勘误表/卷目录只请求 catalog；新文件 200 且部署成功，确认未因 `Asset too large` 失败
 
 ## Workflow follow-up
 

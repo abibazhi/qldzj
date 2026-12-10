@@ -89,12 +89,13 @@ data/mapping/catalog.json       全部册的 C 图 + page0 汇总
 2. 若已有该册 Promise，复用
 3. 否则请求 `data/mapping/{vol3}.json`，成功后存入缓存；失败删除 Promise，允许重试
 
-`getImgBBId(vol3, name)` 只查 `mappingByVol`；`getBestImageUrl` 已在调用前 `await loadMapping(vol)`，时序不变。`buildCandidates` 同理，由 `getCandidates` 先 `await loadCatalog()`。
+`getImgBBId(vol3, name)` 先查 `mappingByVol`，再回落到 `catalogData`；`getBestImageUrl` 已在调用前 `await loadMapping(vol)`，时序不变。
 
 `loadCatalog()`：
 
-- 请求 `data/mapping/catalog.json`，供 `resolveImage` / `getCandidates` / `initImageFallback` 使用
+- 请求 `data/mapping/catalog.json`，供 `resolveImage` / `initImageFallback` 与 C 图兜底使用
 - `initImageFallback` 只预热这 8.3 KB，不再预热整份映射；`vols.idx.html` 也改为 `loadCatalog()`，不再直接请求整份映射
+- `getCandidates` 按目标页类型分流：C 图只确保 `catalog.json`；正文页（如勘误表引用的 `169/1.png`）只在图片确实失败需要 ImgBB 兜底时加载该页所在册，避免打开勘误表就拉整册
 
 `loadMappingAll()` 不再被阅读页使用；保留为内部兼容函数或删除，按实现时引用检查决定。
 

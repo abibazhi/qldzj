@@ -37,7 +37,7 @@
 - **THEN** 系统 SHALL 允许同一页面会话再次请求该册
 
 ### Requirement: 目录页映射
-勘误表与卷目录页 SHALL 通过 `data/mapping/catalog.json` 获取多册 C 图与 `page0` 映射，SHALL NOT 加载整册正文映射。
+勘误表与卷目录页 SHALL 在打开时通过 `data/mapping/catalog.json` 获取多册 C 图与 `page0` 映射，SHALL NOT 在打开时加载整册正文映射。若正文页图片加载失败需要 ImgBB 兜底，SHALL 只加载该页所在册。
 
 #### Scenario: 打开卷目录
 - **WHEN** 用户打开卷目录并解析某册 C1 图
@@ -46,3 +46,7 @@
 #### Scenario: 打开勘误表
 - **WHEN** 用户打开勘误表页面
 - **THEN** 系统只加载 `data/mapping/catalog.json`
+
+#### Scenario: 勘误表正文页兜底
+- **WHEN** 勘误表页面中某张正文页图片加载失败并触发降级
+- **THEN** 系统只加载该页所在册，例如 `data/mapping/169.json`，并保留 ImgBB 候选

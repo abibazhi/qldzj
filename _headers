@@ -5,9 +5,6 @@
 /*.html
   Cache-Control: public, max-age=3600, must-revalidate
 
-/data/*.*
-  Cache-Control: public, max-age=3600, must-revalidate
-
 # JS 文件
 /js/*.js
   Content-Type: application/javascript; charset=utf-8
@@ -17,16 +14,12 @@
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, must-revalidate
 
-/data/*.js
-  Content-Type: application/javascript; charset=utf-8
-  Cache-Control: public, max-age=3600, must-revalidate
-
 /erratum/*.js
   Content-Type: application/javascript; charset=utf-8
   Cache-Control: public, max-age=3600, must-revalidate
 
-# JSON 文件
-/data/*.json
+# 数据切片（仅 data/cache，避免与 data/mapping 的长缓存规则叠加）
+/data/cache/*.json
   Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600, must-revalidate
 

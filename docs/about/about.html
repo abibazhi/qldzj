@@ -40,7 +40,7 @@
     const { gfmHeadingId, getHeadingList } = markedGfmHeadingId;
     
     // const url = 'https://example.com/your-file.md'; // ← 改成你的 md 地址
-    const url = './docs/' + encodeURIComponent('乾隆大藏经版本考据.md');
+    const url = '../' + encodeURIComponent('乾隆大藏经版本考') + '/' + encodeURIComponent('乾隆大藏经版本考据.md');
 
     // 使用插件，让 marked 像 GitHub 一样生成标题 id，并记录标题列表
     marked.use(gfmHeadingId(), {

@@ -5,3 +5,5 @@
 **/node_modules
 **/.DS_Store
 .assetsignore
+# 研究工作区不随站点上传
+research/

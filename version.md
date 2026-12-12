@@ -297,3 +297,13 @@
 | 1.4.13 | 2026-08-22 | vols.idx.html 按需加载与册号深链；simplelightbox 本地化 |
 | 1.4.14 | 2026-08-22 | sitemap.xml 与 robots.txt |
 | 1.4.15 | 2026-08-23 | 特例总录 + 断言门禁 + 仓库瘦身 |
+
+## 文档目录调整（2026-12-12）
+
+研究材料移入 `research/`，关于相关页移入 `docs/about/`。以下旧地址不再可用：
+
+- `docs/pdf/*` → `research/版本与刷印史/pdf/*`
+- `docs/乾隆大藏经总部数研究/*` → `research/总部数/*`
+- `docs/乾隆大藏经缘起` → `research/archive/缘起/乾隆大藏经缘起.html`
+- `/about.html` → `docs/about/about.html`
+- `/public/版权声明.html` → `docs/about/版权声明.html`

@@ -305,5 +305,5 @@
 - `docs/pdf/*` → `research/版本与刷印史/pdf/*`
 - `docs/乾隆大藏经总部数研究/*` → `research/总部数/*`
 - `docs/乾隆大藏经缘起` → `research/archive/缘起/乾隆大藏经缘起.html`
-- `/about.html` → `docs/about/about.html`
+- `/about.html` 与 `/docs/about/about.html` → `/docs/about/`（关于页改为静态 `index.html`）
 - `/public/版权声明.html` → `docs/about/版权声明.html`

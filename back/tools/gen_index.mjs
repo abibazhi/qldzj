@@ -168,7 +168,7 @@ ${renderTable()}
         <span class="footer-divider">|</span>
 
         <!-- 3. 版权声明 -->
-        <a href="docs/about/about.html"
+        <a href="docs/about/index.html"
            class="footer-icon-link"
            title="关于">
             <span class="footer-icon">📄</span>

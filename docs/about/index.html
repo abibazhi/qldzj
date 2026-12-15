@@ -16,9 +16,10 @@
         table.offerings { margin: 1rem 0 0; font-size: .95rem; }
         table.offerings th, table.offerings td { border: 0; border-bottom: 1px solid #eee; padding: .55rem .6rem; background: none; vertical-align: top; }
         table.offerings thead th { border-bottom: 2px solid #ddd; color: #666; font-size: .88rem; font-weight: 600; white-space: nowrap; }
-        table.offerings tbody th { width: 7.5rem; font-weight: 600; color: #333; }
+        table.offerings tbody th { width: 9rem; font-weight: 600; color: #333; white-space: nowrap; }
         table.offerings td.source { color: #777; font-size: .85rem; white-space: nowrap; }
-        table.offerings td:last-child { width: 11.5rem; }
+        table.offerings td.links { width: 9rem; }
+        table.offerings td.dl { width: 8rem; }
         table.offerings a, table.offerings .opt { white-space: nowrap; }
         @media (max-width: 640px) {
             table.offerings, table.offerings thead, table.offerings tbody, table.offerings tr, table.offerings th, table.offerings td { display: block; width: auto; }
@@ -28,7 +29,8 @@
             table.offerings tbody th { color: #2a8a5b; margin-bottom: .2rem; }
             table.offerings td.source { margin-bottom: .2rem; }
             table.offerings td.source::before { content: "来源："; color: #aaa; }
-            table.offerings td:last-child { margin-top: .3rem; }
+            table.offerings td.links { margin-top: .3rem; }
+            table.offerings td.dl::before { content: "下载："; color: #aaa; }
         }
         footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: .9rem; }
         a { color: #2a8a5b; }
@@ -49,42 +51,47 @@
     <h2>二、本站提供什么</h2>
     <table class="offerings">
         <thead>
-            <tr><th scope="col">提供内容</th><th scope="col">原始数据来源</th><th scope="col">说明</th><th scope="col">入口</th></tr>
+            <tr><th scope="col">提供内容</th><th scope="col">原始数据来源</th><th scope="col">说明</th><th scope="col">入口</th><th scope="col">下载</th></tr>
         </thead>
         <tbody>
             <tr>
-                <th scope="row">影印版全文影像</th>
-                <td class="source">官刻原版</td>
-                <td>168 册影印版，含第 1 册<a href="../../public/sutra.html?start=001000&amp;end=001162&amp;sutra=0">《大清三藏圣教目录》</a>与全部经文；乾隆三次撤毁的 5 部 73 册也在其中，分布在第 129、150、152、162 册。</td>
-                <td><span class="opt"><a href="../../index.html">在线阅读</a> ·</span> <span class="opt"><a href="https://github.com/abibazhi/001">GitHub 下载</a></span></td>
+                <th scope="row">龙藏影印版全部图片</th>
+                <td class="source">官刻初版</td>
+                <td>传正有限公司出版，包括《大清三藏圣教目录》和全部经文，乾隆撤毁的 5 部经典和 6 篇序文也在其中。</td>
+                <td class="links"><span class="opt"><a href="../../index.html">在线阅读</a></span></td>
+                <td class="dl"><span class="opt"><a href="https://github.com/abibazhi/001">GitHub 下载</a></span></td>
             </tr>
             <tr>
                 <th scope="row">出版方册索引</th>
                 <td class="source">传正有限公司</td>
                 <td>出版方为每册所编的目录页，本站已数字化为经目与卷目，可检索；原始目录图即各册卷首的 C 图。</td>
-                <td><span class="opt"><a href="../../index.html">本站索引</a> ·</span> <span class="opt"><a href="https://img.daxumi.top/001/C1.png">目录原图</a> ·</span> <span class="opt"><a href="../../data/sutra_table.js">数据</a></span></td>
+                <td class="links"><span class="opt"><a href="../../index.html">本站索引</a></span></td>
+                <td class="dl"><span class="opt"><a href="https://img.daxumi.top/001/C1.png">目录原图</a> ·</span> <span class="opt"><a href="../../data/sutra_table.js">数据</a></span></td>
             </tr>
             <tr>
                 <th scope="row">出版方勘误表</th>
                 <td class="source">传正有限公司</td>
                 <td>与影印版勘误表逐条照录；页面上可切换到核对版与增补。</td>
-                <td><span class="opt"><a href="../../erratum/erratum.json.html">原版</a> ·</span> <span class="opt"><a href="../../erratum/data/erratum.json.js">数据</a> ·</span> <span class="opt"><a href="https://img.daxumi.top/169/1.png">原始影像</a></span></td>
+                <td class="links"><span class="opt"><a href="../../erratum/erratum.json.html">原版</a></span></td>
+                <td class="dl"><span class="opt"><a href="../../erratum/data/erratum.json.js">数据</a> ·</span> <span class="opt"><a href="https://img.daxumi.top/169/1.png">原始影像</a></span></td>
             </tr>
             <tr>
                 <th scope="row">本站增补勘误表</th>
                 <td class="source">本站</td>
                 <td>针对出版方索引的补充，主要是页码核对，以实际图片上的印刷页码为准。</td>
-                <td><span class="opt"><a href="../../erratum/erratum.add.html">增补</a> ·</span> <span class="opt"><a href="../../erratum/data/erratum.add.json.js">数据</a></span></td>
+                <td class="links"><span class="opt"><a href="../../erratum/erratum.add.html">增补</a></span></td>
+                <td class="dl"><span class="opt"><a href="../../erratum/data/erratum.add.json.js">数据</a></span></td>
             </tr>
             <tr>
                 <th scope="row">检索与阅读界面</th>
                 <td class="source">本站</td>
                 <td>目录、卷索引与阅读页；浏览时若当前页有勘误信息，会自动提示。</td>
-                <td><span class="opt"><a href="../../index.html">目录</a> ·</span> <span class="opt"><a href="../../public/sutra.html?start=001163&amp;end=014082&amp;sutra=1">阅读示例</a> ·</span> <span class="opt"><a href="../../erratum/erratum.verify.html">勘误核对</a></span></td>
+                <td class="links"><span class="opt"><a href="../../index.html">目录</a> ·</span> <span class="opt"><a href="../../public/sutra.html?start=001163&amp;end=014082&amp;sutra=1">阅读示例</a> ·</span> <span class="opt"><a href="../../erratum/erratum.verify.html">勘误核对</a></span></td>
+                <td class="dl">—</td>
             </tr>
         </tbody>
     </table>
-    <p class="note">来源指内容的原始出处：影像为清乾隆官刻原版的影印；册索引与勘误表由影印版出版方传正有限公司编定，本站负责数字化；增补勘误表与页面由本站制作。</p>
+    <p class="note">来源指内容的原始出处：影像为清乾隆官刻初版的影印；册索引与勘误表由影印版出版方传正有限公司编定，本站负责数字化；增补勘误表与页面由本站制作。</p>
     <p class="note">图片下载：GitHub 上每册一个仓库，按册号命名 001–168，169 为勘误表；仓库内按页存放 PNG，可整仓库打包下载。</p>
 
     <h2>三、影印版来源与版权</h2>

@@ -18,6 +18,11 @@
   Content-Type: application/javascript; charset=utf-8
   Cache-Control: public, max-age=3600, must-revalidate
 
+# 数据真源（手维护；charset 不能省，删掉即乱码；max-age=0 是刻意不缓存）
+/data/*.js
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
+
 # 数据切片（仅 data/cache，避免与 data/mapping 的长缓存规则叠加）
 /data/cache/*.json
   Content-Type: application/json; charset=utf-8

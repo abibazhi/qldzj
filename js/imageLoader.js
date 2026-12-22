@@ -441,7 +441,8 @@ if (typeof window !== 'undefined') {
 }
 
 // 探测单个 URL 是否可加载（链接点击降级用）
-function testUrl(url, timeout = 8000) {
+const LINK_TIMEOUT = 8000;
+function testUrl(url, timeout = LINK_TIMEOUT) {
   return new Promise(resolve => {
     const img = new Image();
     let done = false;
@@ -467,11 +468,17 @@ function testUrl(url, timeout = 8000) {
 // 遍历候选源，返回第一个能加载的绝对 URL；全部失败返回 null
 export async function resolveImage(r2Url) {
   const cands = await getCandidates(r2Url);
-  for (const url of cands) {
-    const ok = await testUrl(url);
+  const p = parseR2Url(r2Url);
+  const color = p ? isColorImage(p.vol3, p.name) : false;
+  const firstTimeout = color ? COLOR_FIRST_TIMEOUT : LINK_TIMEOUT;
+  const normalTimeout = color ? COLOR_IMG_TIMEOUT : LINK_TIMEOUT;
+  for (let i = 0; i < cands.length; i++) {
+    const timeout = i === 0 ? firstTimeout : normalTimeout;
+    console.log(`【链接源】尝试(超时${timeout}ms) ${i + 1}/${cands.length}: ${cands[i]}`);
+    const ok = await testUrl(cands[i], timeout);
     if (ok) {
-      console.log(`【链接源】✅ ${cands.indexOf(url) + 1}/${cands.length}: ${url}`);
-      return url;
+      console.log(`【链接源】✅ ${i + 1}/${cands.length}: ${cands[i]}`);
+      return cands[i];
     }
   }
   console.warn(`【链接源】❌ 全部源失败: ${r2Url}`);

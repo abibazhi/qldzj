@@ -33,8 +33,8 @@ export const FIRST_TIMEOUT = 4000;
  * 彩色大图（1~3MB）的放宽超时（单位：毫秒）
  * 见 COLOR_IMAGE_RANGES：命中范围时用下面两个值替代 FIRST_TIMEOUT / IMG_TIMEOUT
  */
-export const COLOR_FIRST_TIMEOUT = 8000;
-export const COLOR_IMG_TIMEOUT = 20000;
+export const COLOR_FIRST_TIMEOUT = 15000;
+export const COLOR_IMG_TIMEOUT = 30000;
 
 /**
  * 彩色大图的页码范围（vol 为三位卷号，page 为 1 起始页码）

@@ -119,6 +119,10 @@
         }
         .pages-head h2 { margin: 0; font-size: 1.05rem; }
         .pages-head .hint { color: var(--muted); font-size: .82rem; }
+        .pages-tools { display: flex; align-items: baseline; justify-content: flex-end; flex-wrap: wrap; gap: .35rem .75rem; }
+        .download-link { font-size: .82rem; white-space: nowrap; }
+        .download-link[hidden] { display: none; }
+        .pages-note { margin: -.25rem 0 .9rem; color: var(--muted); font-size: .8rem; }
         .empty { padding: 3.5rem 0; text-align: center; color: var(--muted); }
         .page-grid {
             display: grid;
@@ -273,8 +277,12 @@
     <section class="pages-panel" aria-live="polite">
         <div class="pages-head">
             <h2 id="pagesTitle">选择一册</h2>
-            <span class="hint" id="pagesHint">先选册，再选页</span>
+            <div class="pages-tools">
+                <span class="hint" id="pagesHint">先选册，再选页</span>
+                <a id="volDownload" class="download-link" href="#" target="_blank" rel="noopener" hidden>GitHub 下载本册</a>
+            </div>
         </div>
+        <p class="pages-note">图片托管于 Cloudflare R2。每册在 GitHub 上对应一个仓库，按三位册号命名（001–169，169 为勘误表），仓库内按页存放 PNG，可整仓库打包下载。</p>
         <div id="pagesEmpty" class="empty">左侧选择一册，这里会列出该册全部页号。</div>
         <div id="pagesGrid" class="page-grid" hidden></div>
     </section>
@@ -317,6 +325,7 @@ const pagesTitleEl = document.getElementById('pagesTitle');
 const pagesHintEl = document.getElementById('pagesHint');
 const pagesEmptyEl = document.getElementById('pagesEmpty');
 const pagesGridEl = document.getElementById('pagesGrid');
+const volDownloadEl = document.getElementById('volDownload');
 
 const lightboxEl = document.getElementById('lightbox');
 const lbTitleEl = document.getElementById('lbTitle');
@@ -400,6 +409,8 @@ function renderPages() {
     if (!currentVol) {
         pagesTitleEl.textContent = '选择一册';
         pagesHintEl.textContent = '先选册，再选页';
+        volDownloadEl.hidden = true;
+        volDownloadEl.removeAttribute('href');
         pagesEmptyEl.hidden = false;
         pagesGridEl.hidden = true;
         return;
@@ -416,6 +427,9 @@ function renderPages() {
     pagesHintEl.textContent = currentVol === 1
         ? '含第 0 页封面，点击页号查看图片'
         : '点击页号查看图片';
+    volDownloadEl.href = `https://github.com/abibazhi/${pad3(currentVol)}`;
+    volDownloadEl.title = `在 GitHub 打开第 ${pad3(currentVol)} 册仓库`;
+    volDownloadEl.hidden = false;
 
     const frag = document.createDocumentFragment();
     for (const page of pageSeq) {

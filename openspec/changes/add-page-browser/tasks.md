@@ -12,6 +12,9 @@
 
 - [x] 2.1 在 `docs/about/index.html` 的「龙藏影印版全部图片」入口列加入「按册浏览全部页面」链接；验证：链接指向 `pages.idx.html` 且可打开
 - [x] 2.2 更新 `js/mapping.notes.md` 或 `data/README.md` 中的消费方说明，登记 `pages.idx.html` 使用 `page_counts.json` 与按册映射；验证：文档中出现新页面与数据来源说明
+- [x] 2.3 将 `docs/about/index.html` 的「本站提供什么」拆为「影印版」「本站」两组上下表格，移除下载栏；验证：影印版三行列入口为按册浏览全部页面、影印版索引、第 169 册影像，本站三行各给出网页与数据链接
+- [x] 2.4 在 `pages.idx.html` 加入 Cloudflare R2 托管说明与随选中册变化的「GitHub 下载本册」链接；验证：未选册时链接隐藏，选中第 38 册时指向 `https://github.com/abibazhi/038`
+- [x] 2.5 同步 `about-page` 与 `page-browser` 的 delta 规范；验证：`openspec validate --all --strict` 通过
 
 ## 3. 验证
 

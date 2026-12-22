@@ -105,6 +105,20 @@
 - **WHEN** 读者打开 `pages.idx.html?vol=038&page=237`
 - **THEN** 页面直接打开第 38 册第 237 页的灯箱
 
+### Requirement: 托管说明与下载入口
+
+页面 SHALL 在页列表区域说明图片托管于 Cloudflare R2，并 SHALL 为当前选中的册提供「GitHub 下载本册」链接，指向按三位册号命名的 GitHub 仓库；未选册时 SHALL NOT 显示当前册下载链接。
+
+#### Scenario: 选中某册
+
+- **WHEN** 读者选择第 38 册
+- **THEN** 页面显示托管说明与指向 `https://github.com/abibazhi/038` 的「GitHub 下载本册」链接
+
+#### Scenario: 首次打开
+
+- **WHEN** 读者首次打开全部页面浏览页
+- **THEN** 托管说明可见，但当前册下载链接不显示
+
 ### Requirement: 桌面布局
 
 页面 SHALL 按桌面视口排版，册入口与页号网格在 1024px 及以上视口完整显示，页面不出现横向滚动。

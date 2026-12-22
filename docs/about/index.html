@@ -9,20 +9,18 @@
         body { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; line-height: 1.9; color: #333; }
         h1 { font-size: 1.6rem; border-bottom: 2px solid #ddd; padding-bottom: .4rem; }
         h2 { font-size: 1.15rem; margin-top: 2rem; }
+        h3 { font-size: 1rem; margin: 1.4rem 0 .2rem; color: #555; }
         .note { font-size: .9rem; color: #888; }
         .lead { font-size: 1.05rem; }
         .origin { margin: 1.2rem 0 1.6rem; padding: .1rem 0 .1rem 1rem; border-left: 3px solid #e2e2e2; color: #555; font-size: .95rem; }
         ul { padding-left: 1.3rem; }
-        table.offerings { margin: 1rem 0 0; font-size: .95rem; }
-        table.offerings th, table.offerings td { border: 0; border-bottom: 1px solid #eee; padding: .55rem .6rem; background: none; vertical-align: top; }
+        table.offerings { width: 100%; border-collapse: collapse; margin: .5rem 0 0; font-size: .95rem; }
+        table.offerings th, table.offerings td { border: 0; border-bottom: 1px solid #eee; padding: .55rem .6rem; background: none; vertical-align: top; text-align: left; }
         table.offerings thead th { border-bottom: 2px solid #ddd; color: #666; font-size: .88rem; font-weight: 600; white-space: nowrap; }
         table.offerings tbody th { width: 8.5rem; font-weight: 600; color: #333; white-space: nowrap; }
         table.offerings td.source { color: #777; font-size: .85rem; white-space: nowrap; }
         table.offerings td.links { width: 10.5rem; }
-        table.offerings td.dl { width: 7.5rem; }
-        table.offerings a, table.offerings .opt { white-space: nowrap; }
-        table.offerings .lead-in { display: block; color: #888; font-size: .85rem; }
-        table.offerings td.links .opt { display: block; }
+        table.offerings a { white-space: nowrap; }
         footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: .9rem; }
         a { color: #2a8a5b; }
     </style>
@@ -40,50 +38,57 @@
     <p><a href="../../index.html">本站索引</a>与<a href="../../vols.idx.html">影印版索引</a>完全一致。一级索引包括《大清三藏圣教目录》，以及 1669 部经的经名和作者；二级索引包括《大清三藏圣教目录》的 10 个子索引和 1669 部经的 8478 个子索引，即卷、序、后序、科文、翻译记等所有类型。索引位置也全盘照录，包含册号+页码（用于影印版定位）与千字文+编号（用于古版实体书定位），便于对照。</p>
 
     <h2>二、本站提供什么</h2>
+    <h3>影印版</h3>
     <table class="offerings">
         <thead>
-            <tr><th scope="col">提供内容</th><th scope="col">原始数据来源</th><th scope="col">说明</th><th scope="col">入口</th><th scope="col">下载</th></tr>
+            <tr><th scope="col">提供内容</th><th scope="col">原始数据来源</th><th scope="col">说明</th><th scope="col">入口</th></tr>
         </thead>
         <tbody>
             <tr>
                 <th scope="row">龙藏影印版全部图片</th>
                 <td class="source">官刻初版</td>
                 <td>传正有限公司出版，包括《大清三藏圣教目录》和全部经文，乾隆撤毁的 5 部经典和 6 篇序文也在其中。</td>
-                <td class="links"><span class="lead-in">已上传至 Cloudflare R2</span><span class="opt"><a href="../../pages.idx.html">按册浏览全部页面</a></span></td>
-                <td class="dl"><span class="opt"><a href="https://github.com/abibazhi/001">GitHub 下载</a></span></td>
+                <td class="links"><a href="../../pages.idx.html">按册浏览全部页面</a></td>
             </tr>
             <tr>
                 <th scope="row">出版方册索引</th>
                 <td class="source">传正有限公司</td>
                 <td>出版方为每册所编的目录页，本站已数字化为经目与卷目，可检索；原始目录图即各册卷首的 C 图。</td>
-                <td class="links"><span class="opt"><a href="../../index.html">本站索引</a></span><span class="opt"><a href="../../vols.idx.html">影印版索引</a></span></td>
-                <td class="dl"><span class="opt"><a href="../../data/sutra_table.js">数据</a></span></td>
+                <td class="links"><a href="../../vols.idx.html">影印版索引</a></td>
             </tr>
             <tr>
                 <th scope="row">出版方勘误表</th>
                 <td class="source">传正有限公司</td>
-                <td>与影印版勘误表逐条照录；页面上可切换到核对版与增补。</td>
-                <td class="links"><span class="opt"><a href="../../erratum/erratum.json.html">原版</a></span><span class="opt"><a href="../../erratum/erratum.verify.html">核对版</a></span></td>
-                <td class="dl"><span class="opt"><a href="../../erratum/data/erratum.json.js">数据</a> ·</span> <span class="opt"><a href="https://img.daxumi.top/169/1.png">原始影像</a></span></td>
-            </tr>
-            <tr>
-                <th scope="row">本站增补勘误表</th>
-                <td class="source">本站</td>
-                <td>针对出版方索引的补充，主要是页码核对，以实际图片上的印刷页码为准。</td>
-                <td class="links"><span class="opt"><a href="../../erratum/erratum.add.html">增补</a></span></td>
-                <td class="dl"><span class="opt"><a href="../../erratum/data/erratum.add.json.js">数据</a></span></td>
-            </tr>
-            <tr>
-                <th scope="row">检索与阅读界面</th>
-                <td class="source">本站</td>
-                <td>目录、卷索引与阅读页；浏览时若当前页有勘误信息，会自动提示。</td>
-                <td class="links"><span class="opt"><a href="../../idx.html">经索引</a></span><span class="opt"><a href="../../public/sutra1.idx.html">卷索引（大般若经）</a></span><span class="opt"><a href="../../public/sutra.html?start=001163&amp;end=014082&amp;idx=001163&amp;sutra=1">阅读页（大般若经首页）</a></span><span class="opt"><a href="../../public/sutra.html?start=001163&amp;end=014082&amp;idx=002460&amp;sutra=1">带勘误页（第 2 册 460 页）</a></span></td>
-                <td class="dl">—</td>
+                <td>影印版所附勘误表，第 169 册，共 62 页。</td>
+                <td class="links"><a href="../../pages.idx.html?vol=169">第 169 册影像</a></td>
             </tr>
         </tbody>
     </table>
-    <p class="note">来源指内容的原始出处：影像为清乾隆官刻初版的影印；册索引与勘误表由影印版出版方传正有限公司编定，本站负责数字化；增补勘误表与页面由本站制作。</p>
-    <p class="note">图片下载：GitHub 上每册一个仓库，按册号命名 001–168，169 为勘误表；仓库内按页存放 PNG，可整仓库打包下载。</p>
+
+    <h3>本站</h3>
+    <table class="offerings">
+        <thead>
+            <tr><th scope="col">提供内容</th><th scope="col">说明</th><th scope="col">入口</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">主索引</th>
+                <td>经索引、卷索引、阅读页与勘误提示；按“册-页”定位。</td>
+                <td class="links"><a href="../../index.html">主索引</a> · <a href="../../data/sutra_table.js">数据</a></td>
+            </tr>
+            <tr>
+                <th scope="row">原版勘误表浏览</th>
+                <td>影印版勘误表逐条照录，页面内可切换到核对版。</td>
+                <td class="links"><a href="../../erratum/erratum.json.html">原版</a> · <a href="../../erratum/data/erratum.json.js">数据</a></td>
+            </tr>
+            <tr>
+                <th scope="row">增补勘误表浏览</th>
+                <td>针对出版方索引的补充，主要是页码核对，以实际图片上的印刷页码为准。</td>
+                <td class="links"><a href="../../erratum/erratum.add.html">增补</a> · <a href="../../erratum/data/erratum.add.json.js">数据</a></td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="note">来源指内容的原始出处：影像为清乾隆官刻初版的影印；册索引与勘误表由影印版出版方传正有限公司编定，本站负责数字化；增补勘误表、页面与数据由本站制作。</p>
 
     <h2>三、影印版来源与版权</h2>
     <p>本站现用的 168 册 PDF 来自百度网盘公开分享，封面、版权页等已去除。据手头实体书版权页，这套 168 册本为传正有限公司 1997 年（民国 86 年）12 月初版《乾隆大藏经》，传正编辑部编，福峰彩色印刷有限公司承印。PDF 的扫描、制作与上传者不详，无法确认是否由出版方制作。</p>

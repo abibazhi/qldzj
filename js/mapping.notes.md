@@ -34,6 +34,7 @@
 全站图片加载统一走 `js/imageLoader.js`（唯一入口）：
 - 主阅读页：`loadMapping` / `buildSources` / `getBestImageUrl`
 - 勘误表页面与 `vols.idx.html`：`getCandidates` / `resolveImage` / `initImageFallback`（`window.__erratumFallback`）
+- 全部页面浏览页 `pages.idx.html`：册页数读取 `data/cache/page_counts.json`（第 169 册勘误表固定 62 页）；点击页后才经 `resolveImage` 按需加载 `data/mapping/{卷号}.json`，不加载 `js/mapping.json`
 
 阅读页按册加载 `data/mapping/{卷号}.json`；勘误表与卷目录加载 `data/mapping/catalog.json`。这些文件由 `js/mapping.json` 生成，禁止手改。`js/mapping.json` 继续作为真源保留，并兼容旧缓存页面。
 

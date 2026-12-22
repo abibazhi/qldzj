@@ -47,7 +47,7 @@ data/
 |---|---|---|
 | `sutras.json` | 经表（真源前 7 字段，不含 rolls） | `idx.html`（目录页） |
 | `category_map.json` | 分类映射 | `idx.html` |
-| `page_counts.json` | 168 册每册页数 | `js/pageNav.js`（翻页跨册） |
+| `page_counts.json` | 168 册每册页数 | `js/pageNav.js`（翻页跨册）、`pages.idx.html`（按册浏览） |
 
 > **阅读页经名/卷名不走切片**：`public/sutra{N}.idx.html` 内嵌
 > `<script type="application/json" id="sutra-meta">{n,s,e,t,r:[{t,i,b?}],gs?}</script>`

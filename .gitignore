@@ -11,6 +11,7 @@ back/*
 !back/tools/
 back/tools/*
 !back/tools/*.mjs
+research/*
 
 # vim swap/backup files
 *.swp

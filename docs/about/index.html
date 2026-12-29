@@ -27,6 +27,11 @@
         table.versions td:first-child { white-space: nowrap; font-weight: 600; color: #333; }
         table.versions td:nth-child(2) { min-width: 10rem; }
         table.versions td:nth-child(3), table.versions td:nth-child(4), table.versions td:last-child { white-space: nowrap; }
+        table.compare { width: 100%; border-collapse: collapse; margin: 1rem 0 1.2rem; font-size: .88rem; line-height: 1.7; }
+        table.compare th, table.compare td { border: 0; border-bottom: 1px solid #eee; padding: .5rem .55rem; background: none; vertical-align: top; text-align: left; }
+        table.compare thead th { border-bottom: 2px solid #ddd; color: #666; font-size: .85rem; font-weight: 600; }
+        table.compare tbody td:first-child { min-width: 12rem; }
+        table.compare tbody tr:last-child td { border-top: 2px solid #ddd; border-bottom: 0; font-weight: 600; }
         blockquote.quote { margin: 1rem 0; padding: .3rem 0 .3rem 1rem; border-left: 3px solid #e2e2e2; color: #555; font-size: .92rem; }
         blockquote.quote p { margin: .25rem 0; }
         blockquote.quote cite { display: block; margin-top: .35rem; font-style: normal; color: #888; font-size: .85rem; }
@@ -160,13 +165,51 @@
     <p>本站为索引而来，非为版权而来。本站立场见<a href="版权声明.html">版权与免责声明</a>；修订背景与旧版存档见<a href="版权声明-审查记录.html">声明审查记录</a>。</p>
 
     <h2>四、部数与页码口径</h2>
+    <p><strong>部数</strong>：传正版册索引 1669 部，初雕初印本体 1670 部。两者相差 1 部，差异全部来自下表四项；表中经号均为传正版经的序号，点击可到主目录查看原条目。</p>
+    <table class="compare">
+        <thead>
+            <tr><th scope="col">条目</th><th scope="col">传正版册索引（本站照录，1669 部）</th><th scope="col">传正版自带《大清三藏圣教目录》</th><th scope="col">对 1669 → 1670 的影响</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><a href="../../index.html#sutra1572">1572《天台智者大师斋忌礼赞文》</a></td>
+                <td>有索引条目，但正文一页也无</td>
+                <td>未收（《大清重刻龙藏汇记》亦未收）</td>
+                <td><strong>−1</strong>：传正版多出这一部</td>
+            </tr>
+            <tr>
+                <td>《净土境观要门》（附 <a href="../../index.html#sutra1605">1605《天台传佛心印记》</a>）</td>
+                <td>未单列，附于 1605</td>
+                <td>单独列出一部</td>
+                <td><strong>+1</strong>：按目录拆出</td>
+            </tr>
+            <tr>
+                <td>《唯识三十颂》（附 <a href="../../index.html#sutra1629">1629《大乘百法明门论》</a>）</td>
+                <td>未单列，附于 1629</td>
+                <td>单独列出一部（《汇记》未单列）</td>
+                <td><strong>+1</strong>：按目录拆出</td>
+            </tr>
+            <tr>
+                <td><a href="../../index.html#sutra1620">1620《大明仁孝皇后梦感佛说第一希有大功德经》</a></td>
+                <td>有正文，已计入</td>
+                <td>目录页未收；《汇记》收，且为乾隆明令撤毁之经</td>
+                <td><strong>0</strong>：本体应计，传正版已计，两相抵消</td>
+            </tr>
+            <tr>
+                <td><strong>对账结果</strong></td>
+                <td><strong>1669 部</strong></td>
+                <td><strong>1670 部</strong>（含 1620）</td>
+                <td><strong>1669 − 1 + 1 + 1 ＝ 1670 部</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    <p class="note">注：表中 1572、1605、1629、1620 均为传正版经的序号；《净土境观要门》《唯识三十颂》在传正版中不单独编号，分别附于 1605、1629。1620 虽不见于《大清三藏圣教目录》目录页，但《大清重刻龙藏汇记》有载，且为乾隆明令撤毁之经，初雕初印本体仍应计入。</p>
     <ul>
-        <li><strong>部数</strong>：1669 部。本站索引与影印版出版方给出的索引一模一样，这是本站采用的部数口径。</li>
         <li><strong>二级条目</strong>：8488 个。含卷、序、后序、目录、科文、翻译记等，均按原书逐条照录；凡列为一目者皆计，仅一页的卷亦计，不按页数筛选。</li>
         <li><strong>页码</strong>：完全一致。索引页码与影印图片上的印刷页码并不对应，所以本站照抄出版方页码，不按图片重编。</li>
-        <li><strong>初雕初印本 1670 部</strong>：以影印版 1669 部为底，减去 1572《天台智者大师斋忌礼赞文》——它只有索引条目，正文一页也无，《大清三藏圣教目录》与《大清重刻龙藏汇记》皆不载；补回《大清三藏圣教目录》单独列出的《净土境观要门》（附于 1605《天台传佛心印记》）与《唯识三十颂》（附于 1629《大乘百法明门论》）各一部；1620《大明仁孝皇后梦感佛说第一希有大功德经》虽不见于目录页，但为乾隆明令撤毁之经，仍计在内。即 1669 − 1 + 1 + 1 ＝ 1670 部。本站索引照录影印版，故 1572 条目仍保留。</li>
+        <li><strong>初雕初印本 1670 部</strong>：即 1669 − 1（1572）＋1（净土境观要门）＋1（唯识三十颂）＝1670 部；本站索引照录传正版，故 1572 条目仍保留。</li>
         <li><strong>毁版后 1665 部 7167 册</strong>：乾隆三次撤毁共 5 部、73 册——钱谦益《楞严经疏解蒙钞》60 册，另四部 13 册；第三次只抽武则天序文，不计部、册。1670 − 5 ＝ 1665 部，7240 − 73 ＝ 7167 册，与故宫博物院《乾隆版大藏经》著录的「1665 种、7167 卷」一致。</li>
-        <li><strong>差异与论证</strong>：影印版自带的《大清三藏圣教目录》比出版方索引更权威，但两者并不一致；严格按出版方结果做索引，同时指出差异，是本站核对工作的一部分。逐条证据见<a href="../乾隆大藏经版本考/部数与卷册数之辨.md">《部数与卷册数之辨》</a>。</li>
+        <li><strong>差异与论证</strong>：传正版自带的《大清三藏圣教目录》比出版方索引更权威，但两者并不一致；严格按出版方结果做索引，同时指出差异，是本站核对工作的一部分。逐条证据见<a href="../乾隆大藏经版本考/部数与卷册数之辨.md">《部数与卷册数之辨》</a>。</li>
     </ul>
 
     <h2>五、背景材料</h2>

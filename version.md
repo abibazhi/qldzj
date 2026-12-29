@@ -307,3 +307,10 @@
 - `docs/乾隆大藏经缘起` → `research/archive/缘起/乾隆大藏经缘起.html`
 - `/about.html` 与 `/docs/about/about.html` → `/docs/about/`（关于页改为静态 `index.html`）
 - `/public/版权声明.html` → `docs/about/版权声明.html`
+
+## 版权声明修订（2026-12-29）
+
+- `docs/about/版权声明.html` 依审查意见改写为当前版本，采用事实陈述与保守表述。
+- 旧版原样存档于 `docs/about/版权声明-2026-12-14.html`（Git 标签 `statement-2026-12-14`）。
+- 审查意见、新旧对照与待确认事项见 `docs/about/版权声明-审查记录.html`。
+- `docs/about/index.html` 中国书店版年份统一为 2008 年。

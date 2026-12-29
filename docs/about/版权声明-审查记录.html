@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>版权与免责声明审查记录 | 乾隆大藏经目录</title>
+    <link href="../../index.css" rel="stylesheet">
+    <style>
+        body { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; line-height: 1.85; color: #333; }
+        h1 { font-size: 1.6rem; border-bottom: 2px solid #ddd; padding-bottom: .4rem; }
+        h2 { font-size: 1.15rem; margin-top: 2rem; }
+        .note { font-size: .9rem; color: #888; }
+        ul { padding-left: 1.3rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: .9rem; line-height: 1.7; }
+        th, td { border: 1px solid #e5e5e5; padding: .5rem .55rem; vertical-align: top; text-align: left; }
+        th { background: #f7f7f5; color: #555; font-weight: 600; }
+        td:first-child { white-space: nowrap; color: #666; }
+        .history-banner { margin: 1rem 0 1.5rem; padding: .8rem 1rem; border-left: 4px solid #2a8a5b; background: #f4faf6; font-size: .92rem; line-height: 1.75; }
+        footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: .9rem; }
+        a { color: #2a8a5b; }
+    </style>
+</head>
+<body>
+    <h1>《版权与免责声明》审查记录</h1>
+    <p class="note">审查日期：2026 年 12 月 29 日　|　审查对象：2026-12-14 版本</p>
+
+    <p class="history-banner">本页记录对旧版《版权与免责声明》的核对意见及新版处理方式，供后续修订与研究参考。本页属于项目内部文档与编辑说明，<strong>不构成法律意见</strong>。旧版原文见<a href="版权声明-2026-12-14.html">《版权与免责声明（2026-12-14 历史版本）》</a>，现行版本见<a href="版权声明.html">《版权与免责声明》</a>。</p>
+
+    <h2>一、审查范围与依据</h2>
+    <p>本次核对比较了以下文件与页面：</p>
+    <ul>
+        <li><code>docs/about/版权声明.html</code>（2026-12-14 版本，commit <code>6383717</code>，已打标签 <code>statement-2026-12-14</code>）；</li>
+        <li><code>docs/about/index.html</code>（关于本站，含版本表、影印本来源、部数口径）；</li>
+        <li><code>index.html</code>（主目录页面，1669 部编号条目 + 第 0 部《大清三藏圣教目录》）；</li>
+        <li><code>pages.idx.html</code>（按 169 册浏览，说明图片托管与仓库下载）；</li>
+        <li><code>README.md</code> 及 <code>research/</code>、<code>docs/乾隆大藏经版本考/</code> 中关于版本来源的记录。</li>
+    </ul>
+
+    <h2>二、发现的问题与处理</h2>
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">编号</th>
+                <th scope="col">问题</th>
+                <th scope="col">说明与依据</th>
+                <th scope="col">新版处理</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>中国书店版年份冲突</td>
+                <td>旧声明第三节写“中国书店 2008 年版”，而 <code>docs/about/index.html</code> 版本表写“2009”；<code>README.md</code> 与研究记录均记为 2008 年 12 月。</td>
+                <td>统一采用“中国书店 2008 年 12 月版”；同步把关于页版本表的 2009 改为 2008。若日后取得 2009 年版权页证据，再一并回改。</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>只提 168 册，漏掉第 169 册勘误表及增补勘误</td>
+                <td>站点实际提供 168 册正文图、第 169 册勘误表（62 页）、数字化勘误表与增补勘误；<code>pages.idx.html</code> 明写“按影印版 169 册浏览”。</td>
+                <td>第二节改为列出 168 册正文、第 169 册勘误表、索引、勘误及交叉检索等当前实际内容。</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>低估站点实际提供的图片范围</td>
+                <td>旧声明只说把“目录页图片”整理为索引、帮助读者定位查阅；实际站点直接托管并展示全部正文与勘误表影印图，<code>pages.idx.html</code> 还说明图片托管于 Cloudflare R2、GitHub 可按仓库获取。</td>
+                <td>第二节如实写明图片托管方式、按册浏览及整仓库获取方式，并声明不提供经文全文文字版。</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>把索引内容一概说成“清代原版目录事实”</td>
+                <td>关于页明确：1669 部口径“与影印版出版方给出的索引一模一样”，且《大清三藏圣教目录》与出版方索引并不一致；传正 1997 年版册索引、勘误表属于现代编辑成果。</td>
+                <td>区分“清代经文本身属于公有领域”与“现代编校、册索引、勘误表可能另有权利”；不再把出版方索引直接归为清代原版事实。</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>摄影作品保护期“约 2058 年”与版本不匹配</td>
+                <td>旧声明认定所用版本为传正 1997 年版，却按 2008 年中国书店版推出 2058 年；若按 1997 年法人作品计算约为 2047 年底，自然人作品则为终生加死后 50 年，不能写死年份。</td>
+                <td>删除具体 2058 年表述，改为说明保护期依作品类型、作者及首次发表时间分别确定，不作确定性判断。</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>“符合合理使用（第 24 条第 1 项）之抗辩”结论不稳妥</td>
+                <td>《著作权法》第 24 条第 1 项针对为个人学习、研究或者欣赏使用他人已发表作品；本站面向公众提供整部影印图浏览与获取，非营利、公益不当然构成合理使用。</td>
+                <td>删除合理使用结论，改为非营利说明、权利人通知与核实后下架机制，并明确不对是否构成合理使用作确定性判断。政策文件仅作背景说明，不当作免责依据。</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>“版式设计权届满即进入自由使用”过于宽泛</td>
+                <td>版式设计专有使用权保护 10 年，届满仅意味着该项权利消灭，不代表现代编校、汇编、勘误表、扫描图等均无权利。</td>
+                <td>第三节分层说明版式设计、现代编校索引勘误、扫描摄影图片及政策背景，并注明具体起算以制版完成日、首次出版日及权属材料为准。</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>权利人通知缺少联系方式</td>
+                <td>旧声明写“可凭权属证明联系本站”，但页面没有邮箱或链接。</td>
+                <td>补充 GitHub Issue 链接作为公开联系渠道，并写明需提供权属证明及具体页面或文件。</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>未覆盖第三方材料</td>
+                <td>站内附有判决书 PDF、版权页与书影、期刊文章、出版方内容简介；主站还加载背景音乐与统计脚本；旧声明未说明其权利归属。</td>
+                <td>新增第五节，列明第三方材料权利归各自权利人，背景音乐与统计脚本不因本声明改变权利状态。</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>免责声明不完整、更新日期笼统</td>
+                <td>旧版仅写“不构成法律意见”，缺少错漏不保证、外部链接、责任限制等；日期仅写“2026年12月”。</td>
+                <td>补全第七节免责声明；更新日期具体到 2026 年 12 月 29 日；新增第八节版本沿革。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>三、新版写作原则</h2>
+    <ul>
+        <li>只陈述可核查的事实：册数、页数、版本年份、托管方式、站内功能；</li>
+        <li>法律状态采取分层、条件式表述，不写“全部自由使用”“符合合理使用”等确定性结论；</li>
+        <li>区分清代经文、现代编校与索引、版式设计、扫描图片、本站原创及第三方材料；</li>
+        <li>以非营利说明、权利人通知与核实后下架作为主要姿态；</li>
+        <li>保留旧版与审查记录，便于日后追溯为什么修改。</li>
+    </ul>
+
+    <h2>四、尚待确认与后续事项</h2>
+    <ul>
+        <li><strong>中国书店版年份</strong>：当前按 2008 年 12 月统一；如日后见到 2009 年版权页，应同步更新关于页与声明，并在此记录。</li>
+        <li><strong>背景音乐与统计脚本</strong>：本记录仅指出声明未覆盖，后续应核实背景音乐授权与百度统计的隐私合规，必要时移除或补充说明。</li>
+        <li><strong>联系邮箱</strong>：目前仅提供 GitHub Issue；如需更正式的通知渠道，可补充专用邮箱。</li>
+        <li><strong>法律审查</strong>：如未来涉及大规模公开分发或商业使用，建议另行咨询专业律师。</li>
+    </ul>
+
+    <h2>五、版本存档</h2>
+    <ul>
+        <li><a href="版权声明.html">现行版本（2026-12-29）</a></li>
+        <li><a href="版权声明-2026-12-14.html">2026-12-14 历史版本</a>（正文原样保留，已加“历史版本”提示与 <code>noindex</code>）</li>
+        <li>Git 标签：<code>statement-2026-12-14</code>；对应旧版最后修改 commit：<code>63837176691428c51960764cc6bd51fb57266fee</code></li>
+    </ul>
+
+    <footer>
+        <p><a href="../../index.html">← 返回目录</a>　·　<a href="index.html">关于本站</a>　·　<a href="版权声明.html">现行声明</a>　·　<a href="版权声明-2026-12-14.html">历史版本</a></p>
+    </footer>
+</body>
+</html>

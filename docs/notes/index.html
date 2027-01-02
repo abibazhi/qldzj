@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>工作笔记（整理中） | 乾隆大藏经</title>
+    <link rel="stylesheet" href="vendor/vue.css">
+    <style>
+        :root { --theme-color: #2a8a5b; }
+        .sidebar { width: 280px; }
+        .sidebar .sidebar-nav { padding: 1.2rem 0; }
+        .markdown-section table { display: table; width: 100%; }
+        .markdown-section td, .markdown-section th { padding: .4rem .55rem; }
+        .markdown-section blockquote { font-size: .95rem; }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <script>
+        window.$docsify = {
+            name: '工作笔记（整理中）',
+            loadSidebar: true,
+            subMaxLevel: 2,
+            maxLevel: 3,
+            basePath: './',
+            homepage: 'README.md',
+            themeColor: '#2a8a5b'
+        };
+    </script>
+    <script src="vendor/docsify.min.js"></script>
+</body>
+</html>

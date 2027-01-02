@@ -330,3 +330,4 @@
 - `docs/about/index.html` 第 139 册句末改为“详见 4. 部数与册数研究”。
 - `docs/about/index.html` 第 139 册句末改为“也是让人不解。详见部数与册数研究”。
 - `docs/about/index.html` 概览“底本与索引”补一句：传正版影印本已包含乾隆帝撤毁的 5 部经和 6 篇序文。
+- `docs/about/index.html` 概览该句独立为第 3 条“已包含乾隆帝撤毁内容”。

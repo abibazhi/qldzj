@@ -327,3 +327,4 @@
 - `docs/about/index.html` 概览首条改为“底本与索引”，并按新表述说明照录册索引与增补勘误。
 - `docs/about/index.html` 以故宫博物院院长单霁翔原话替换恢复原版比较句；表 1 改为“册索引页码和经文图片上的页码对不上”。
 - `docs/about/index.html` 删去单霁翔引语及北京旅游网出处，恢复原句结尾。
+- `docs/about/index.html` 第 139 册句末改为“详见 4. 部数与册数研究”。
